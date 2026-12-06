@@ -1,0 +1,10 @@
+[
+  {"role": {"en": "President", "fr": "Président(e)", "ar": "الرئيس"}, "name": null, "linkedin": null},
+  {"role": {"en": "Vice president", "fr": "Vice-président(e)", "ar": "نائب الرئيس"}, "name": null, "linkedin": null},
+  {"role": {"en": "General secretary", "fr": "Secrétaire général(e)", "ar": "الأمين العام"}, "name": null, "linkedin": null},
+  {"role": {"en": "Treasurer", "fr": "Trésorier(ère)", "ar": "أمين المال"}, "name": null, "linkedin": null},
+  {"role": {"en": "Events and field trips", "fr": "Événements et sorties", "ar": "الفعاليات والرحلات"}, "name": null, "linkedin": null},
+  {"role": {"en": "Communication", "fr": "Communication", "ar": "الاتصال"}, "name": null, "linkedin": null},
+  {"role": {"en": "Faculty advisor", "fr": "Enseignant(e) référent(e)", "ar": "الأستاذ المشرف"}, "name": null, "linkedin": null},
+  {"role": {"en": "EAGE liaison", "fr": "Liaison EAGE", "ar": "منسق EAGE"}, "name": null, "linkedin": null}
+]

@@ -1,0 +1,13 @@
+{
+  "email": null,
+  "socials": {"facebook": null, "instagram": null, "linkedin": null},
+  "stats": [
+    {"value": null, "label": {"en": "Members", "fr": "Membres", "ar": "عضو"}},
+    {"value": null, "label": {"en": "Events this year", "fr": "Événements cette année", "ar": "فعالية هذا العام"}},
+    {"value": null, "label": {"en": "Field days", "fr": "Jours de terrain", "ar": "يوم ميداني"}}
+  ],
+  "partners": [
+    {"name": "EAGE", "url": "https://eage.org"},
+    {"name": {"en": "University of Nouakchott", "fr": "Université de Nouakchott", "ar": "جامعة نواكشوط"}, "url": null}
+  ]
+}
