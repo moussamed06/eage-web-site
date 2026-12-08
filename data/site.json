@@ -1,13 +1,139 @@
 {
-  "email": null,
-  "socials": {"facebook": null, "instagram": null, "linkedin": null},
-  "stats": [
-    {"value": null, "label": {"en": "Members", "fr": "Membres", "ar": "عضو"}},
-    {"value": null, "label": {"en": "Events this year", "fr": "Événements cette année", "ar": "فعالية هذا العام"}},
-    {"value": null, "label": {"en": "Field days", "fr": "Jours de terrain", "ar": "يوم ميداني"}}
+  "short": "UNSC",
+  "chapter_code": "SBAUU5LKT3DB",
+  "members": "30+",
+  "email": "Abdallahilimame04@gmail.com",
+  "linkedin_page": "https://www.linkedin.com/company/eage-unsc/",
+  "join_form": null,
+  "fst_logo": "assets/img/logo-un-192.png",
+  "brochure": "assets/docs/unsc-chapter-brochure.pdf",
+  "outreach": [
+    {
+      "name": {
+        "en": "bp",
+        "fr": "bp",
+        "ar": "bp"
+      },
+      "url": "https://www.bp.com",
+      "note": {
+        "en": "Operator of the Greater Tortue Ahmeyim gas project",
+        "fr": "Opérateur du projet gazier Grand Tortue Ahmeyim",
+        "ar": "مشغّل مشروع غاز السلحفاة الكبرى أحميم"
+      }
+    },
+    {
+      "name": {
+        "en": "Kosmos Energy",
+        "fr": "Kosmos Energy",
+        "ar": "Kosmos Energy"
+      },
+      "url": "https://www.kosmosenergy.com",
+      "note": {
+        "en": "Partner in Greater Tortue Ahmeyim",
+        "fr": "Partenaire de Grand Tortue Ahmeyim",
+        "ar": "شريك في مشروع السلحفاة الكبرى أحميم"
+      }
+    },
+    {
+      "name": {
+        "en": "SMH",
+        "fr": "SMH",
+        "ar": "SMH"
+      },
+      "url": null,
+      "note": {
+        "en": "Société Mauritanienne des Hydrocarbures",
+        "fr": "Société Mauritanienne des Hydrocarbures",
+        "ar": "الشركة الموريتانية للمحروقات"
+      }
+    },
+    {
+      "name": {
+        "en": "Ministry of Energy and Petroleum",
+        "fr": "Ministère de l'Énergie et du Pétrole",
+        "ar": "وزارة الطاقة والنفط"
+      },
+      "url": null,
+      "note": {
+        "en": "Mauritanian government",
+        "fr": "Gouvernement mauritanien",
+        "ar": "الحكومة الموريتانية"
+      }
+    }
   ],
-  "partners": [
-    {"name": "EAGE", "url": "https://eage.org"},
-    {"name": {"en": "University of Nouakchott", "fr": "Université de Nouakchott", "ar": "جامعة نواكشوط"}, "url": null}
+  "benefits": [
+    {
+      "id": "lg",
+      "name": "Learning Geoscience",
+      "url": "https://learninggeoscience.org/",
+      "verified": true,
+      "text": {
+        "en": "EAGE's online learning platform: e-lectures, short courses and webinars in geoscience and engineering, with free content for student members.",
+        "fr": "La plateforme d'apprentissage en ligne de l'EAGE : e-lectures, cours courts et webinaires en géosciences et ingénierie, avec des contenus gratuits pour les membres étudiants.",
+        "ar": "منصة EAGE للتعلّم عبر الإنترنت: محاضرات إلكترونية ودورات قصيرة وندوات في علوم الأرض والهندسة، مع محتوى مجاني للأعضاء الطلاب."
+      }
+    },
+    {
+      "id": "ed",
+      "name": "EarthDoc",
+      "url": "https://www.earthdoc.org/",
+      "verified": true,
+      "text": {
+        "en": "EAGE's geoscience database: journal papers and conference abstracts. Student members get access to research for their projects and theses.",
+        "fr": "La base documentaire de l'EAGE : articles de revues et résumés de conférences. Les membres étudiants y trouvent des sources pour leurs projets et mémoires.",
+        "ar": "قاعدة بيانات EAGE لعلوم الأرض: مقالات المجلات وملخصات المؤتمرات، يستفيد منها الأعضاء الطلاب في مشاريعهم ومذكرات تخرجهم."
+      }
+    },
+    {
+      "id": "slt",
+      "name": "Student Lecture Tour",
+      "url": "https://eage.org/students/your-student-chapter/",
+      "verified": false,
+      "text": {
+        "en": "EAGE has run student lecture tours that bring experienced lecturers to student chapters. We are asking EAGE about a stop at FST Nouakchott.",
+        "fr": "L'EAGE a organisé des tournées de conférences qui amènent des conférenciers expérimentés dans les chapitres étudiants. Nous demandons à l'EAGE une étape à la FST de Nouakchott.",
+        "ar": "نظّمت EAGE جولات محاضرات تحمل محاضرين ذوي خبرة إلى الفروع الطلابية، ونطلب من EAGE محطة في كلية العلوم والتقنيات بنواكشوط."
+      }
+    }
+  ],
+  "research": [
+    {
+      "id": "poseidon",
+      "scene": "seismic",
+      "title": {
+        "en": "Poseidon Field: petrophysical and machine-learning modeling",
+        "fr": "Champ de Poseidon : modélisation pétrophysique et apprentissage automatique",
+        "ar": "حقل بوسيدون: النمذجة البتروفيزيائية وتعلّم الآلة"
+      },
+      "text": {
+        "en": "Students work with the public Poseidon well and seismic dataset (Browse Basin, offshore northwest Australia) to interpret logs, estimate porosity and saturation, and test machine-learning predictions against the petrophysics.",
+        "fr": "Les étudiants travaillent sur le jeu de données public de puits et de sismique de Poseidon (bassin de Browse, au large du nord-ouest de l'Australie) : interprétation des diagraphies, porosité, saturation, et prédictions par apprentissage automatique comparées à la pétrophysique.",
+        "ar": "يعمل الطلاب على بيانات الآبار والمسح الزلزالي المفتوحة لحقل بوسيدون (حوض براوز قبالة شمال غرب أستراليا): تفسير تسجيلات الآبار، وتقدير المسامية والتشبع، واختبار تنبؤات تعلّم الآلة مقارنةً بالتحليل البتروفيزيائي."
+      },
+      "tags": [
+        "Python",
+        "Well logs",
+        "ML"
+      ]
+    },
+    {
+      "id": "gta",
+      "scene": "offshore",
+      "title": {
+        "en": "Offshore gas and methane mitigation (GTA analog studies)",
+        "fr": "Gaz offshore et réduction du méthane (études analogues GTA)",
+        "ar": "الغاز البحري والحدّ من انبعاثات الميثان (دراسات مماثلة لمشروع GTA)"
+      },
+      "text": {
+        "en": "Using analogs for the Greater Tortue Ahmeyim (GTA) gas development on the Mauritania–Senegal border, we study how offshore gas is produced and how methane emissions can be measured and reduced.",
+        "fr": "À partir d'analogues du projet gazier Grand Tortue Ahmeyim (GTA), à la frontière Mauritanie–Sénégal, nous étudions la production de gaz offshore et la mesure et la réduction des émissions de méthane.",
+        "ar": "انطلاقًا من مشاريع مماثلة لمشروع غاز السلحفاة الكبرى أحميم (GTA) على الحدود الموريتانية السنغالية، ندرس إنتاج الغاز البحري وطرق قياس انبعاثات الميثان والحدّ منها."
+      },
+      "tags": [
+        "Offshore",
+        "Gas",
+        "Methane"
+      ]
+    }
   ]
 }

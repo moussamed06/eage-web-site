@@ -1,10 +1,10 @@
-[
-  {"role": {"en": "President", "fr": "Président(e)", "ar": "الرئيس"}, "name": null, "linkedin": null},
-  {"role": {"en": "Vice president", "fr": "Vice-président(e)", "ar": "نائب الرئيس"}, "name": null, "linkedin": null},
-  {"role": {"en": "General secretary", "fr": "Secrétaire général(e)", "ar": "الأمين العام"}, "name": null, "linkedin": null},
-  {"role": {"en": "Treasurer", "fr": "Trésorier(ère)", "ar": "أمين المال"}, "name": null, "linkedin": null},
-  {"role": {"en": "Events and field trips", "fr": "Événements et sorties", "ar": "الفعاليات والرحلات"}, "name": null, "linkedin": null},
-  {"role": {"en": "Communication", "fr": "Communication", "ar": "الاتصال"}, "name": null, "linkedin": null},
-  {"role": {"en": "Faculty advisor", "fr": "Enseignant(e) référent(e)", "ar": "الأستاذ المشرف"}, "name": null, "linkedin": null},
-  {"role": {"en": "EAGE liaison", "fr": "Liaison EAGE", "ar": "منسق EAGE"}, "name": null, "linkedin": null}
-]
+{
+  "advisor": {"name": "Prof. Ba Dahmane", "role": {"en": "Faculty Advisor", "fr": "Enseignant référent", "ar": "الأستاذ المشرف"}, "linkedin": null},
+  "board": [
+    {"name": "Abdallahi Cheikh Ahmed El Imam", "role": {"en": "Founder & President", "fr": "Fondateur et président", "ar": "المؤسس والرئيس"}, "focus": {"en": "External relations", "fr": "Relations extérieures", "ar": "العلاقات الخارجية"}, "linkedin": null},
+    {"name": "Minetou", "role": {"en": "Vice President", "fr": "Vice-présidente", "ar": "نائبة الرئيس"}, "focus": {"en": "Public relations", "fr": "Relations publiques", "ar": "العلاقات العامة"}, "linkedin": null},
+    {"name": "Thierno", "role": {"en": "Treasurer", "fr": "Trésorier", "ar": "أمين المال"}, "focus": {"en": "Logistics support", "fr": "Appui logistique", "ar": "الدعم اللوجستي"}, "linkedin": null},
+    {"name": "Moussa", "role": {"en": "Secretary General", "fr": "Secrétaire général", "ar": "الأمين العام"}, "focus": {"en": "Graphic design", "fr": "Design graphique", "ar": "التصميم الجرافيكي"}, "linkedin": null},
+    {"name": "Ahmed Ali", "role": {"en": "Social Media & Communications Lead", "fr": "Responsable réseaux sociaux et communication", "ar": "مسؤول التواصل الاجتماعي والاتصال"}, "focus": {"en": "Communications", "fr": "Communication", "ar": "الاتصال"}, "linkedin": null}
+  ]
+}
