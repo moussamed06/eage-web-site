@@ -1,0 +1,30 @@
+[
+  {"id": "webinars", "scene": "globe", "color": "teal", "verified": false,
+   "when": {"en": "2026–2027 · Online", "fr": "2026–2027 · En ligne", "ar": "⁦2026–2027⁩ · عبر الإنترنت"},
+   "kind": {"en": "Webinar series", "fr": "Série de webinaires", "ar": "سلسلة ندوات"},
+   "title": {"en": "Joint Arab & International Webinars", "fr": "Webinaires conjoints arabes et internationaux", "ar": "ندوات عربية ودولية مشتركة"},
+   "text": {"en": "Online technical sessions organised with other student chapters, including EAGE Kuwait and SPE Basrah. Speakers from industry and academia, open to every student.",
+            "fr": "Des sessions techniques en ligne organisées avec d'autres chapitres étudiants, dont EAGE Koweït et SPE Bassorah. Des intervenants de l'industrie et de l'université, ouvertes à tous les étudiants.",
+            "ar": "جلسات تقنية عبر الإنترنت ننظمها مع فروع طلابية أخرى، منها EAGE الكويت وSPE البصرة، بمشاركة متحدثين من الصناعة والجامعة، ومفتوحة لكل الطلاب."},
+   "items": []},
+  {"id": "bootcamp", "scene": "welllog", "color": "green", "verified": false,
+   "when": {"en": "Starting February 2027 · FST", "fr": "À partir de février 2027 · FST", "ar": "ابتداءً من فبراير ⁦2027⁩ · كلية العلوم والتقنيات"},
+   "kind": {"en": "Training", "fr": "Formation", "ar": "تدريب"},
+   "title": {"en": "Technical Training Bootcamp", "fr": "Bootcamp de formation technique", "ar": "معسكر التدريب التقني"},
+   "text": {"en": "A hands-on program in three modules, run on laptops with real data.",
+            "fr": "Un programme pratique en trois modules, sur ordinateur et avec des données réelles.",
+            "ar": "برنامج تطبيقي من ثلاث وحدات، على الحاسوب وبيانات حقيقية."},
+   "items": [
+     {"en": "Python for Well Log Analysis", "fr": "Python pour l'analyse des diagraphies", "ar": "بايثون لتحليل تسجيلات الآبار"},
+     {"en": "Petrophysics", "fr": "Pétrophysique", "ar": "البتروفيزياء"},
+     {"en": "Reservoir Characterization", "fr": "Caractérisation des réservoirs", "ar": "توصيف المكامن"}
+   ]},
+  {"id": "flagship", "scene": "strata", "color": "gold", "verified": false,
+   "when": {"en": "Date to confirm · FST Nouakchott", "fr": "Date à confirmer · FST Nouakchott", "ar": "التاريخ يُحدَّد لاحقًا · كلية العلوم والتقنيات، نواكشوط"},
+   "kind": {"en": "Flagship event", "fr": "Événement phare", "ar": "الحدث الأبرز"},
+   "title": {"en": "Geoscience & Reservoir Engineering Day", "fr": "Journée des géosciences et de l'ingénierie des réservoirs", "ar": "يوم علوم الأرض وهندسة المكامن"},
+   "text": {"en": "A full day at the Faculty of Sciences and Technology: talks from industry, student research posters, and a careers corner.",
+            "fr": "Une journée complète à la Faculté des Sciences et Techniques : conférences de l'industrie, posters de recherche étudiants et espace carrières.",
+            "ar": "يوم كامل في كلية العلوم والتقنيات: محاضرات من الصناعة، وملصقات بحثية للطلاب، وركن للمسارات المهنية."},
+   "items": []}
+]

@@ -1,4 +1,12 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {"source": "/events", "destination": "/activities", "permanent": true},
+    {"source": "/team", "destination": "/about", "permanent": true},
+    {"source": "/join", "destination": "/partners#join", "permanent": true},
+    {"source": "/:lang(fr|ar)/events", "destination": "/:lang/activities", "permanent": true},
+    {"source": "/:lang(fr|ar)/team", "destination": "/:lang/about", "permanent": true},
+    {"source": "/:lang(fr|ar)/join", "destination": "/:lang/partners#join", "permanent": true}
+  ]
 }
