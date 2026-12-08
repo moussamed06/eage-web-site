@@ -4,13 +4,14 @@ Run:  python3 tools/brochure.py   (needs Playwright with Chromium)
 Writes marketing/brochure/brochure.html and assets/docs/unsc-chapter-brochure.pdf."""
 import json, os, html, subprocess, sys, base64
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from scenes import journey_svg, dunes_band
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 load = lambda n: json.load(open(os.path.join(ROOT, "data", n), encoding="utf-8"))
 SITE, TEAM, ACTS = load("site.json"), load("team.json"), load("activities.json")
 logo = base64.b64encode(open(os.path.join(ROOT, "assets/img/logo-official-512.png"), "rb").read()).decode()
+cover = base64.b64encode(open(os.path.join(ROOT, "assets/img/hero/adrar-v1.webp"), "rb").read()).decode()
 
 board = "".join(f'<li><b>{e(m["name"])}</b><span>{e(m["role"]["en"])} · {e(m["focus"]["en"])}</span></li>' for m in TEAM["board"])
 acts = "".join(f'<div class="act"><p class="k">{e(a["kind"]["en"])} · {e(a["when"]["en"])}</p><h3>{e(a["title"]["en"])}</h3><p>{e(a["text"]["en"])}'
@@ -23,7 +24,7 @@ doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box}} body{{margin:0;font:400 11pt/1.5 "Source Sans 3",sans-serif;color:#1D2340}}
 .page{{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#FBF7EF}}
-.cover .scene{{position:absolute;inset:0}} .cover .top{{position:relative}} .cover .scene svg{{width:100%;height:100%}}
+.cover .scene{{position:absolute;inset:auto 0 0 0;height:50%}} .cover .scene img{{width:100%;height:100%;object-fit:cover;object-position:40% 100%}} .cover .top{{position:relative}} .cover .scene svg{{width:100%;height:100%}}
 .cover .top{{padding:18mm 18mm 0}} .cover img{{width:42mm;height:42mm}}
 h1{{font:900 30pt/1.08 Merriweather,serif;color:#2E375E;margin:8mm 0 4mm}} h1 span{{color:#448F78}}
 h2{{font:700 16pt/1.2 Merriweather,serif;color:#2E375E;margin:0 0 4mm}} h3{{font:700 11.5pt/1.3 Merriweather,serif;color:#2E375E;margin:0 0 1mm}}
@@ -39,7 +40,7 @@ ul{{list-style:none;padding:0;margin:0}} li{{margin:0 0 2.5mm}} li b{{display:bl
 .tri{{position:absolute;left:0;right:0;bottom:0;height:2mm;background:linear-gradient(90deg,#D01C1F 0 33.3%,#00A95C 33.3% 66.6%,#E9B51A 66.6%)}}
 </style></head><body>
 <section class="page cover">
-<div class="scene">{journey_svg([])}</div>
+<div class="scene"><img src="data:image/webp;base64,{cover}" alt=""></div>
 <div class="top"><img src="data:image/png;base64,{logo}" alt="">
 <p class="eyebrow" style="margin-top:8mm">First EAGE Student Chapter in Mauritania</p>
 <h1>EAGE University of Nouakchott <span>Student Chapter</span> (UNSC)</h1>
@@ -68,7 +69,7 @@ out_pdf = os.path.join(ROOT, SITE["brochure"])
 os.makedirs(os.path.dirname(out_pdf), exist_ok=True)
 js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{out_html}',{{waitUntil:'networkidle'}});
-await p.evaluate(()=>{{document.querySelectorAll('.j-layer').forEach(g=>g.setAttribute('transform','translate('+(-0.42*g.dataset.travel)+',0)'));const s=document.querySelector('.j-sun');s.setAttribute('transform','translate(1100,330)');}});
+
 await p.pdf({{path:'{out_pdf}',format:'A4',printBackground:true}});await b.close();}})();"""
 subprocess.run(["node", "-e", js], check=True)
 print("wrote", out_pdf)

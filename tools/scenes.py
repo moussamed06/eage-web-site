@@ -1,4 +1,4 @@
-"""SVG drawings for the site: the home-page journey (Sahara dunes to the Adrar mountains)
+"""SVG drawings for the card illustrations and page dune bands. (The old drawn home journey, journey_svg, is no longer used on the site; the home hero now uses the plates from tools/plates.py.)
 and the small card illustrations. Pure Python, no dependencies; everything is drawn as SVG
 so it stays sharp and light."""
 import math, random
