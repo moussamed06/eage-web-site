@@ -9,7 +9,7 @@ Facts that are not confirmed yet (null, or "verified": false) render with a visi
 import json, os, html, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from scenes import journey_svg, card_scene, dunes_band
+from scenes import card_scene, dunes_band
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["en", "fr", "ar"]
@@ -46,7 +46,9 @@ T = {
   "cta_join": "Join Our Chapter", "cta_partner": "Partner With Us",
   "form_soon": "Membership form link coming soon",
   "stat_members": "Active members", "stat_fst": "Faculty of Sciences and Technology", "stat_code": "Official chapter code",
-  "scroll": "Scroll to cross the country",
+  "beat2": "From the dunes of Erg Akchar to the cliffs of the Adrar.",
+  "beat2_sub": "Mauritania is our field. We study it from the sand to the stone.",
+  "adrar_alt": "Drawing of the Adrar plateaus at dusk, with sandstone mesas, an oasis and the Kediet ej Jill mountains behind.",
   "stations": [["Erg Akchar", "Sand dunes"], ["Adrar", "Sandstone plateaus"], ["Kediet ej Jill", "915 m · highest point"]],
   "mission_eyebrow": "Our mission", "mission_title": 'From the classroom <span class="key">to the industry</span>',
   "mission_p": "We are students of the Faculty of Sciences and Technology at the University of Nouakchott. Mauritania is becoming a gas producer, and its geology runs from the dunes of the Sahara to the iron mountains of the north. We want its students ready to work on both.",
@@ -113,7 +115,9 @@ T = {
   "cta_join": "Rejoindre le chapitre", "cta_partner": "Devenir partenaire",
   "form_soon": "Lien du formulaire d'adhésion bientôt disponible",
   "stat_members": "Membres actifs", "stat_fst": "Faculté des Sciences et Techniques", "stat_code": "Code officiel du chapitre",
-  "scroll": "Faites défiler pour traverser le pays",
+  "beat2": "Des dunes de l'Erg Akchar aux falaises de l'Adrar.",
+  "beat2_sub": "La Mauritanie est notre terrain. Nous l'étudions du sable à la roche.",
+  "adrar_alt": "Dessin des plateaux de l'Adrar au crépuscule : mesas de grès, une oasis et la Kediet ej Jill au loin.",
   "stations": [["Erg Akchar", "Dunes de sable"], ["Adrar", "Plateaux de grès"], ["Kediet ej Jill", "915 m · point culminant"]],
   "mission_eyebrow": "Notre mission", "mission_title": 'De l\'amphithéâtre <span class="key">à l\'industrie</span>',
   "mission_p": "Nous sommes étudiants à la Faculté des Sciences et Techniques de l'Université de Nouakchott. La Mauritanie devient productrice de gaz, et sa géologie va des dunes du Sahara aux montagnes de fer du nord. Nous voulons que ses étudiants soient prêts à travailler sur les deux.",
@@ -176,7 +180,9 @@ T = {
   "cta_join": "انضم إلى الفرع", "cta_partner": "كن شريكًا لنا",
   "form_soon": "رابط استمارة العضوية قريبًا",
   "stat_members": "عضوًا نشطًا", "stat_fst": "كلية العلوم والتقنيات", "stat_code": "الرمز الرسمي للفرع",
-  "scroll": "مرّر لتعبر البلاد",
+  "beat2": "من كثبان عرق أكشار إلى جروف أدرار.",
+  "beat2_sub": "موريتانيا ميداننا، ندرسها من الرمل إلى الصخر.",
+  "adrar_alt": "رسم لهضاب أدرار عند الغروب: مرتفعات من الحجر الرملي وواحة، وكدية الجل في الأفق.",
   "stations": [["عرق أكشار", "كثبان رملية"], ["أدرار", "هضاب من الحجر الرملي"], ["كدية الجل", "915 م · أعلى قمة"]],
   "mission_eyebrow": "مهمتنا", "mission_title": 'من قاعة الدرس <span class="key">إلى الصناعة</span>',
   "mission_p": "نحن طلاب كلية العلوم والتقنيات بجامعة نواكشوط. موريتانيا تصبح بلدًا منتجًا للغاز، وجيولوجيتها تمتد من كثبان الصحراء إلى جبال الحديد في الشمال. نريد أن يكون طلابها مستعدين للعمل في الاثنين.",
@@ -255,6 +261,7 @@ def head(lang, page, t):
     u = up(lang)
     title = t["titles"][page] if page == "index" else f'{t["titles"][page]} · UNSC'
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{href(page, l, lang)}">' for l in LANGS)
+    sc_css = f'<link rel="stylesheet" href="{u}assets/sc/scrollcraft.css">\n' if page == "index" else ""
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{t["dir"]}">
 <head>
@@ -272,7 +279,7 @@ def head(lang, page, t):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@500&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{u}assets/css/site.css">
+{sc_css}<link rel="stylesheet" href="{u}assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">{e(t["skip"])}</a>
@@ -311,7 +318,9 @@ def logo_pair(lang, t, size=96):
             f'alt="Official logo of the EAGE Student Chapter, University of Nouakchott">{fst_html}</div>')
 
 
-def footer(lang, t):
+def footer(lang, t, page=""):
+    sc_js = (f'<script src="{up(lang)}assets/sc/scrollcraft.js"></script>\n<script>ScrollCraft.mount(document.body);</script>\n'
+             if page == "index" else "")
     links = "".join(f'<li><a href="{href(p, lang, lang)}">{e(t["nav"][p])}</a></li>' for p in PAGES)
     return f'''</main>
 <footer class="site-foot">
@@ -326,7 +335,7 @@ def footer(lang, t):
 </div>
 <div class="tricolor"></div>
 </footer>
-<script src="{up(lang)}assets/js/site.js" defer></script>
+{sc_js}<script src="{up(lang)}assets/js/site.js" defer></script>
 </body>
 </html>
 '''
@@ -362,36 +371,45 @@ def initials(name):
 
 # ---------------------------------------------------------------- pages
 def p_index(lang, t):
-    stations = "".join(f'<p class="j-station"><strong>{e(n)}</strong><span>{e(d)}</span></p>' for n, d in t["stations"])
-    stops = "".join(f'<span>{e(n)}</span>' for n, _ in t["stations"])
     cards = "".join(f'''<a class="card explore reveal" href="{href(p, lang, lang)}"><p class="eyebrow" style="margin:0"><span class="marker {c}"></span>0{i + 2}</p>
 <h3>{e(t["nav"][p])}</h3><p>{e(t["explore"][p])}</p><span class="go">{t["arrow"]}</span></a>'''
                     for i, (p, c) in enumerate(zip(PAGES[1:], ["teal", "green", "gold", "teal"])))
     form_note = "" if SITE.get("join_form") else f'<p class="caption form-note">{tbc(t)} {e(t["form_soon"])}</p>'
-    return f'''<section class="journey" aria-label="{e(t["titles"]["index"])}">
-<div class="j-stage">
-{journey_svg(t["stations"])}
-<div class="wrap j-front">
-<div class="j-intro">
+    places = "".join(f'<li><strong>{e(n)}</strong><span>{e(d)}</span></li>' for n, d in t["stations"])
+    img = up(lang) + "assets/img/hero/"
+    def plane(name, alt=""):
+        return (f'<picture><source media="(max-width: 700px)" srcset="{img}{name}-v1-sm.webp">'
+                f'<img src="{img}{name}-v1.webp" width="2400" height="1350" alt="{e(alt)}" decoding="async"></picture>')
+    # Scrollcraft pinned act. The engine publishes --sc-p (0..1) on the section;
+    # site.css turns it into the dune push, the rising dusk and the caravan exit.
+    return f'''<section class="hero-sc" data-sc-act="pin" data-sc-span="2.4" aria-label="{e(t["titles"]["index"])}">
+<div data-sc-stage class="hero-stage">
+<div class="plane plane-dunes" aria-hidden="true">{plane("dunes")}</div>
+<div class="plane plane-adrar">{plane("adrar", t["adrar_alt"])}</div>
+<div class="plane plane-haze" aria-hidden="true"></div>
+<div class="plane plane-caravan" aria-hidden="true">{plane("caravan")}</div>
+<div class="wrap hero-copy" data-sc-cue="0 0.30 0" data-sc-rise="0">
 <p class="eyebrow first"><span class="marker gold"></span>{e(t["first"])}</p>
 <h1 class="display">{t["hero_title"]}</h1>
 <p class="lead">{e(t["mission"])}</p>
 <div class="btns">{join_btn(lang, t)}<a class="btn btn-secondary" href="{href("partners", lang, lang, "#contact")}">{e(t["cta_partner"])}</a></div>
 {form_note}
 </div>
-<div class="j-stations" aria-hidden="true">{stations}</div>
+<div class="wrap hero-copy2" data-sc-cue="0.68">
+<p class="beat">{e(t["beat2"])}</p>
+<p class="beat-sub">{e(t["beat2_sub"])}</p>
+<ul class="places">{places}</ul>
 </div>
-<div class="j-bottom">
-<div class="wrap">
-<div class="j-route" aria-hidden="true"><b><i></i></b><div>{stops}</div><em>{e(t["scroll"])}</em></div>
+</div>
+</section>
+
+<section class="stats-band"><div class="wrap">
 <ul class="stats-bar">
 <li><strong>{e(ltr(SITE["members"], lang))}</strong><span>{e(t["stat_members"])}</span></li>
 <li><strong>FST</strong><span>{e(t["stat_fst"])}</span></li>
 <li><strong class="code" dir="ltr">{e(SITE["chapter_code"])}</strong><span>{e(t["stat_code"])}</span></li>
 </ul>
-</div></div>
-</div>
-</section>
+</div></section>
 
 <section class="band-chalk"><div class="wrap grid cols-2">
 <div class="reveal">
@@ -527,7 +545,7 @@ def main():
         outdir = ROOT if lang == "en" else os.path.join(ROOT, lang)
         os.makedirs(outdir, exist_ok=True)
         for page in PAGES:
-            doc = head(lang, page, t) + header(lang, page, t) + RENDER[page](lang, t) + footer(lang, t)
+            doc = head(lang, page, t) + header(lang, page, t) + RENDER[page](lang, t) + footer(lang, t, page)
             body_class = ' class="home"' if page == "index" else ""
             doc = doc.replace("<body>", f"<body{body_class}>", 1)
             with open(os.path.join(outdir, page + ".html"), "w", encoding="utf-8") as f:
