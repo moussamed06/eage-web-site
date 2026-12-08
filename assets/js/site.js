@@ -1,5 +1,5 @@
-// Mobile menu and gentle reveal on scroll. The home hero runs on the
-// Scrollcraft engine (assets/sc/), mounted from index.html.
+// Mobile menu and gentle reveal on scroll.
+// The home hero is a still image; no scroll engine.
 (function () {
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('site-nav');

@@ -261,7 +261,6 @@ def head(lang, page, t):
     u = up(lang)
     title = t["titles"][page] if page == "index" else f'{t["titles"][page]} · UNSC'
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{href(page, l, lang)}">' for l in LANGS)
-    sc_css = f'<link rel="stylesheet" href="{u}assets/sc/scrollcraft.css">\n' if page == "index" else ""
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{t["dir"]}">
 <head>
@@ -279,7 +278,7 @@ def head(lang, page, t):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@500&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-{sc_css}<link rel="stylesheet" href="{u}assets/css/site.css">
+<link rel="stylesheet" href="{u}assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">{e(t["skip"])}</a>
@@ -319,8 +318,7 @@ def logo_pair(lang, t, size=96):
 
 
 def footer(lang, t, page=""):
-    sc_js = (f'<script src="{up(lang)}assets/sc/scrollcraft.js"></script>\n<script>ScrollCraft.mount(document.body);</script>\n'
-             if page == "index" else "")
+    sc_js = ""
     links = "".join(f'<li><a href="{href(p, lang, lang)}">{e(t["nav"][p])}</a></li>' for p in PAGES)
     return f'''</main>
 <footer class="site-foot">
@@ -376,30 +374,28 @@ def p_index(lang, t):
                     for i, (p, c) in enumerate(zip(PAGES[1:], ["teal", "green", "gold", "teal"])))
     form_note = "" if SITE.get("join_form") else f'<p class="caption form-note">{tbc(t)} {e(t["form_soon"])}</p>'
     places = "".join(f'<li><strong>{e(n)}</strong><span>{e(d)}</span></li>' for n, d in t["stations"])
-    img = up(lang) + "assets/img/hero/"
-    def plane(name, alt=""):
-        return (f'<picture><source media="(max-width: 700px)" srcset="{img}{name}-v1-sm.webp">'
-                f'<img src="{img}{name}-v1.webp" width="2400" height="1350" alt="{e(alt)}" decoding="async"></picture>')
-    # Scrollcraft pinned act. The engine publishes --sc-p (0..1) on the section;
-    # site.css turns it into the dune push, the rising dusk and the caravan exit.
-    return f'''<section class="hero-sc" data-sc-act="pin" data-sc-span="2.4" aria-label="{e(t["titles"]["index"])}">
-<div data-sc-stage class="hero-stage">
-<div class="plane plane-dunes" aria-hidden="true">{plane("dunes")}</div>
-<div class="plane plane-adrar">{plane("adrar", t["adrar_alt"])}</div>
-<div class="plane plane-haze" aria-hidden="true"></div>
-<div class="plane plane-caravan" aria-hidden="true">{plane("caravan")}</div>
-<div class="wrap hero-copy" data-sc-cue="0 0.30 0" data-sc-rise="0">
+    # One still image. SITE["hero_photo"] (a photo, when the chapter has one) replaces the drawing.
+    photo = SITE.get("hero_photo")
+    if photo:
+        pic = f'<img src="{up(lang)}{e(photo["src"])}" width="{photo["w"]}" height="{photo["h"]}" alt="{e(photo["alt"])}" fetchpriority="high">'
+        credit = f'<figcaption>{e(photo.get("credit", ""))}</figcaption>' if photo.get("credit") else ""
+    else:
+        img = up(lang) + "assets/img/hero/"
+        pic = (f'<picture><source media="(max-width: 700px)" srcset="{img}adrar-v1-sm.webp">'
+               f'<img src="{img}adrar-v1.webp" width="2400" height="1350" alt="{e(t["adrar_alt"])}" fetchpriority="high"></picture>')
+        credit = ""
+    return f'''<section class="hero-still" aria-label="{e(t["titles"]["index"])}">
+<div class="wrap hero-grid">
+<div class="hero-copy">
 <p class="eyebrow first"><span class="marker gold"></span>{e(t["first"])}</p>
 <h1 class="display">{t["hero_title"]}</h1>
 <p class="lead">{e(t["mission"])}</p>
 <div class="btns">{join_btn(lang, t)}<a class="btn btn-secondary" href="{href("partners", lang, lang, "#contact")}">{e(t["cta_partner"])}</a></div>
 {form_note}
 </div>
-<div class="wrap hero-copy2" data-sc-cue="0.68">
-<p class="beat">{e(t["beat2"])}</p>
-<p class="beat-sub">{e(t["beat2_sub"])}</p>
-<ul class="places">{places}</ul>
-</div>
+<figure class="hero-photo">{pic}
+<ul class="places">{places}</ul>{credit}
+</figure>
 </div>
 </section>
 
