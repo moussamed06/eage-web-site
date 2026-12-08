@@ -305,7 +305,7 @@ def linkedin_page(t):
 def logo_pair(lang, t, size=96):
     u = up(lang)
     fst = SITE.get("fst_logo")
-    fst_html = (f'<img src="{u}{e(fst)}" width="{size}" height="{size}" alt="University of Nouakchott, FST">' if fst
+    fst_html = (f'<img src="{u}{e(fst)}" width="{size}" height="{size}" alt="University of Nouakchott logo">' if fst
                 else f'<span class="logo-slot" style="width:{size}px;height:{size}px">FST<small>{e(t["fst_logo_soon"])}</small></span>')
     return (f'<div class="logo-pair"><img src="{u}assets/img/logo-official-192.png" width="{size}" height="{size}" '
             f'alt="Official logo of the EAGE Student Chapter, University of Nouakchott">{fst_html}</div>')
